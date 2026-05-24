@@ -1,0 +1,76 @@
+const btnSider = document.getElementById('btn-sider');
+const sider = document.getElementById('sider');
+
+btnSider.onclick = (e) => {
+    e.stopPropagation();
+
+    const isOpen = sider.classList.toggle("show");
+
+    const icon = btnSider.querySelector('i') ;
+
+    if (isOpen){
+        icon.classList.replace("fa-bars", "fa-close");
+    }else{
+        icon.classList.replace("fa-close", "fa-bars");
+    }
+}
+
+const searchBtn = document.getElementById('btn-search');
+const searchBarContainer = document.getElementById('co-search');
+
+searchBtn.addEventListener('click', () => {
+    const isOpen = searchBarContainer.classList.toggle('open');
+
+    const searchIcon = searchBtn.querySelector('i') ;
+
+    if (isOpen){
+        searchIcon.classList.replace("fa-search", "fa-close");
+    }else{
+        searchIcon.classList.replace("fa-close", "fa-search");
+    }
+
+    if (searchBarContainer.classList.contains('open')) {
+        searchBarContainer.querySelector('input').focus();
+    }
+});
+
+document.onclick = (e) =>{
+    if (!sider.contains(e.target) && !btnSider.contains(e.target)) {
+        sider.classList.remove("show");
+        
+        const icon = btnSider.querySelector('i') || btnSider;
+        icon.classList.replace("fa-close", "fa-bars");
+    }
+}
+const backToTopButton = document.getElementById("backToTop");
+
+window.onscroll = function() {
+    if (window.pageYOffset > window.innerHeight) {
+        backToTopButton.classList.add("show");
+    } else {
+        backToTopButton.classList.remove("show");
+    }
+}
+document.addEventListener("DOMContentLoaded", () => {
+    const headers = document.querySelectorAll('.accordion-header');
+
+    headers.forEach(header => {
+        header.addEventListener('click', function() {
+            const parent = this.parentElement; // الوصول لـ .list
+            const isOpen = parent.classList.contains('active');
+
+            // إغلاق الكل أولاً (اختياري لجعل واحد فقط يفتح)
+            document.querySelectorAll('.list').forEach(item => {
+                item.classList.remove('active');
+                const span = item.querySelector('.accordion-header span');
+                if (span) span.innerText = '+';
+            });
+
+            // إذا لم يكن مفتوحاً، افتحه
+            if (!isOpen) {
+                parent.classList.add('active');
+                this.querySelector('span').innerText = '-';
+            }
+        });
+    });
+});
